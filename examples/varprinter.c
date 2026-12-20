@@ -1,3 +1,10 @@
+/*************************************************************************\
+|                                                                         |
+|     HOW TO RUN IN ALGOMOD: Set any variable starting with "_ppo" and    |
+|               you will get your result in the terminal!                 |
+|                                                                         |
+\*************************************************************************/
+
 #include <stdio.h>
 
 int main(void) {
@@ -14,6 +21,6 @@ int main(void) {
 
 		printf("Got variable %s with value %d.\n", varName, varValue);
 	}
-	// algodoo has quit, so we do the same
+	// algomod has quit, so we do the same
 	return 0;
 }

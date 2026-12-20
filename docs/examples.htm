@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <head>
 	<title>Algomod Examples</title>
 	<link rel="stylesheet" href="ext/atom-one-dark.min.css">
@@ -7,14 +8,56 @@
 <body>
 	<iframe id="topbar-snippet" src="topbar.htm" scrolling="no"></iframe>
 
-	<pre><code class="language-c">
-	int main() {
-		return 0;
-	}
+	<div id="maintext">
+		<h1>Examples - Algomod PIPES</h1>
+		These examples all read from the standard in, to link both Algomod and the program, you need to pipe it.<br>
+		This can be achieved by using the | symbol, so, for example:<br>
+		<code style="background-color:silver;font-size:14px">Algomod_0.0.1a.exe | varprinter.exe</code>
 
-	</code></pre>
+		<h2>varprinter.c</h2>
+		A simple code that reads from its <code>stdin</code> (piped from Algomod) and returns a human-readable 
+		version to the terminal.
+		
+		<div class="codeblock" data-src="varprinter"></div>
+
+		<h2>objectrender.c</h2>
+		This code uses raylib to render a square using pos and size variables coming from a Algomod scene.
+		If you see it freeze when not having any variables set up, don't worry, thats how fscanf works.
+				
+		<div class="codeblock" data-src="objectrender"></div>
+	</div>
 
 	<script src="ext/highlight.min.js"></script>
-	<script>hljs.highlightAll();</script>
+	<script>
+
+		const rawExamplesDir = "https://raw.githubusercontent.com/cyralli/Algomod/refs/heads/main/examples/";
+	
+		document.querySelectorAll(".codeblock").forEach((code) => {
+			const codefile = rawExamplesDir + code.dataset.src + ".c";
+			fetch(codefile)
+				.then((resp) => {
+					if (!resp.ok) {
+						throw new Error(`Could not get code ${codefile}.`);
+					}
+					return resp.text();
+				})
+				.then((codetext) => {
+
+					code.innerHTML = "<a href=\"" + rawExamplesDir + code.dataset.src + ".exe\">Download Windows binary</a>" +
+						"<br><a href=\"" + rawExamplesDir + code.dataset.src + "\">Download Linux binary</a>"
+
+					let codediv = document.createElement("div");
+					code.appendChild(codediv);
+
+					codediv.textContent = codetext;
+					codediv.classList.add("language-c", "codesrc");
+
+					hljs.highlightElement(codediv);
+				})
+				.catch((err) => {
+					console.error("Error: ", err);
+				})
+		});		
+	</script>
 	
 </body>

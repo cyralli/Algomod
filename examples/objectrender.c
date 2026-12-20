@@ -1,3 +1,18 @@
+/*************************************************************************\
+|                                                                         |
+|    HOW TO RUN IN ALGOMOD: Create a box object in Algomod and set the    |
+|       update function to:                                               |
+|   		(e)=>{                                                        |
+|				_ppoposX = Math.toInt(pos(0) * 100);                      |
+|				_ppoposY = Math.toInt(pos(1) * 100);                      |
+|				_pposizX = Math.toInt(size(0) * 100);                     |
+|				_pposizY = Math.toInt(size(1) * 100);                     |
+|			}                                                             |
+|            Then remember to define all these previously                 |
+|               mentioned variables you see in there.                     |
+|                                                                         |
+\*************************************************************************/
+
 #include <stdio.h>
 #include "raylib.h"
 #include <stdint.h>
