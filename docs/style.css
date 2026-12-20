@@ -11,13 +11,16 @@ body {
 	height: 100%;
 }
 
-#topbar a {
+#topbar * {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	align-self: center;
+}
+
+#topbar a {
 	
 	margin: 2px;
-	align-self: center;
 	height: 100%;
 	padding: 20px;
 	
@@ -26,6 +29,11 @@ body {
 	font-weight: 600;
 	color: black;
 	text-decoration: none;
+}
+
+#topbar p {
+	margin: 6px;
+	color: white;
 }
 
 #topbar-snippet {
@@ -54,4 +62,10 @@ body {
 .codesrc {
 	white-space: pre;
 	font-family: monospace;
+}
+
+.codeblock a {
+	text-decoration: none;
+	font-weight: 600;
+	font-family: sans;
 }
